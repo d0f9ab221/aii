@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS OFFICIAL - AI Image Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Background Gallery -->
+  <div id="bgGallery" class="bg-gallery"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-cube"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">CS OFFICIAL</span>
+          <span class="logo-sub">AI IMAGE GENERATOR</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="stats-badge">
+        <i class="fas fa-images"></i>
+        <span id="totalCount">0</span> Images
+      </div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Live</span>
+      </div>
+      <button class="hamburger" id="hamburgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Panel -->
+  <div class="side-overlay" id="sideOverlay"></div>
+  <aside class="side-panel" id="sidePanel">
+    <div class="panel-header">
+      <h3><i class="fas fa-sliders-h"></i> Manual Generator</h3>
+      <button class="panel-close" id="panelClose">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="input-group">
+        <label>Prompt</label>
+        <textarea id="manualPrompt" placeholder="Describe your image..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Style</label>
+        <select id="manualStyle">
+          <option value="">Random</option>
+          <option value="cinematic">Cinematic</option>
+          <option value="anime">Anime</option>
+          <option value="photorealistic">Photorealistic</option>
+          <option value="digital art">Digital Art</option>
+          <option value="oil painting">Oil Painting</option>
+          <option value="watercolor">Watercolor</option>
+          <option value="3d render">3D Render</option>
+          <option value="pixel art">Pixel Art</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Aspect Ratio</label>
+        <select id="manualRatio">
+          <option value="1:1">1:1 Square</option>
+          <option value="16:9">16:9 Landscape</option>
+          <option value="9:16">9:16 Portrait</option>
+          <option value="4:3">4:3 Standard</option>
+        </select>
+      </div>
+      <button class="generate-btn" id="manualGenerateBtn">
+        <i class="fas fa-bolt"></i>
+        <span>Generate Image</span>
+      </button>
+      <div class="panel-divider"></div>
+      <div class="input-group">
+        <label>Auto Generate Speed</label>
+        <div class="speed-control">
+          <input type="range" id="speedSlider" min="1" max="10" value="3">
+          <span id="speedValue">3s</span>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Auto Generate</label>
+        <button class="toggle-btn active" id="autoToggle">
+          <div class="toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span>Running</span>
+        </button>
+      </div>
+      <button class="clear-btn" id="clearAllBtn">
+        <i class="fas fa-trash"></i>
+        Clear All Images
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-sparkles"></i>
+          Powered by Flux Schnell
+        </div>
+        <h1 class="hero-title">
+          AI Image
+          <span class="gradient-text">Generator</span>
+        </h1>
+        <p class="hero-desc">Stunning AI-generated images appear automatically. Watch the gallery grow in real-time.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="fastGenerateBtn">
+            <i class="fas fa-bolt"></i>
+            Fast Generate
+          </button>
+          <button class="btn-secondary" id="openPanelBtn">
+            <i class="fas fa-sliders-h"></i>
+            Manual
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card card-1">
+          <i class="fas fa-palette"></i>
+        </div>
+        <div class="floating-card card-2">
+          <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="floating-card card-3">
+          <i class="fas fa-image"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <div class="gallery-header">
+        <h2><i class="fas fa-border-all"></i> World Gallery</h2>
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="auto">Auto</button>
+          <button class="filter-btn" data-filter="manual">Manual</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Images will be injected here -->
+      </div>
+      <div class="gallery-empty" id="galleryEmpty">
+        <div class="empty-icon">
+          <i class="fas fa-images"></i>
+        </div>
+        <h3>Generating Images...</h3>
+        <p>Your AI-generated images will appear here automatically</p>
+        <div class="loading-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="imageModal">
+      <button class="modal-close" id="modalClose">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="modal-image-container">
+        <img id="modalImage" src="" alt="Generated Image">
+      </div>
+      <div class="modal-info">
+        <div class="modal-prompt" id="modalPrompt"></div>
+        <div class="modal-meta">
+          <span id="modalTime"></span>
+          <span id="modalType"></span>
+        </div>
+        <div class="modal-actions">
+          <a id="modalDownload" href="" download class="btn-primary">
+            <i class="fas fa-download"></i> Download
+          </a>
+          <button class="btn-secondary" id="modalDelete">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 CS OFFICIAL — AI Image Generator. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
